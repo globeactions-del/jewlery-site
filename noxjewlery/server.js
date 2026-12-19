@@ -20,7 +20,9 @@ const products = new Map([
   ['signature-nox', { name: 'Signature NOX', price: 68 }],
   ['gouttes-aube', { name: 'Gouttes Aube', price: 82 }],
   ['creoles-perle-or', { name: 'Créoles Perle', price: 49.9 }],
-  ['creoles-aube', { name: 'Créoles Aube', price: 45.99 }]
+  ['creoles-aube', { name: 'Créoles Aube', price: 45.99 }],
+  ['creoles-lumiere', { name: 'Créoles Lumière', price: 49.99 }],
+  ['creoles-soir', { name: 'Créoles Soir', price: 49.99 }]
 ]);
 
 async function loadEnvFile() {
