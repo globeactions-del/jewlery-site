@@ -16,7 +16,7 @@
     .category{margin-top:44px}.category:first-of-type{margin-top:0}.category h2{display:flex;justify-content:space-between;margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px;font-weight:400}.category h2 span{font-family:var(--sans);color:var(--muted);font-size:10px}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 18px}.card{min-width:0;padding:10px;border:1px solid rgba(29,41,37,.08);border-radius:18px;background:rgba(255,254,250,.9);box-shadow:0 14px 34px rgba(29,41,37,.07);overflow:hidden}.image{position:relative;aspect-ratio:.88;overflow:hidden;border-radius:12px;background:#dce5dc}.image img{height:100%;object-fit:cover;transition:transform .45s ease}.card:hover .image img{transform:scale(1.025)}.tag{position:absolute;top:12px;left:12px;padding:7px 9px;border-radius:999px;background:rgba(255,254,250,.94);font-size:9px}.info{display:flex;justify-content:space-between;gap:12px;padding:13px 4px 0}.info h3{margin:0;font-size:12px;font-weight:500}.info p{margin:5px 0 0;color:var(--muted);font-size:10px}.price{font-size:11px}.add{width:calc(100% - 8px);min-height:39px;margin:12px 4px 2px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:10px;cursor:pointer}.add:hover{border-color:var(--forest);background:var(--forest);color:white}
     .toast{position:fixed;right:24px;bottom:24px;padding:14px 18px;background:var(--forest);color:white;font-size:12px;opacity:0;transform:translateY(10px);transition:.2s}.toast.visible{opacity:1;transform:none}
-    body.drawer-open{overflow:hidden}.backdrop{position:fixed;z-index:39;inset:0;background:rgba(13,24,20,.44);opacity:0;pointer-events:none}.drawer-open .backdrop{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;padding:25px;background:var(--paper);transform:translateX(102%);transition:.3s}.drawer-open .drawer{transform:none}.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.drawer-head h2{margin:0;font-family:var(--serif);font-size:34px;font-weight:400}.drawer-close{width:40px;height:40px;border:0;background:transparent;font-size:24px}.cart-items{flex:1;overflow:auto}.cart-empty{padding:35px 0;color:var(--muted);font-size:13px}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-line img{width:76px;height:92px;object-fit:cover}.cart-line h3{margin:3px 0 6px;font-size:12px}.cart-line p{margin:0;color:var(--muted);font-size:10px}.cart-actions{display:flex;gap:8px;margin-top:12px}.cart-actions button{min-height:28px;border:1px solid var(--line);background:transparent}.quantity{display:flex;align-items:center;gap:8px}.quantity button{width:24px}.remove{padding:0 8px;color:#785044}.line-total{font-size:11px}.cart-summary{padding-top:18px;border-top:1px solid var(--line)}.subtotal{display:flex;justify-content:space-between;font-size:13px}.checkout{width:100%;min-height:48px;margin-top:18px;border:0;background:var(--forest);color:white}
+    body.drawer-open{overflow:hidden}.backdrop{position:fixed;z-index:39;inset:0;background:rgba(13,24,20,.44);opacity:0;pointer-events:none}.drawer-open .backdrop{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;padding:25px;background:var(--paper);transform:translateX(102%);transition:.3s}.drawer-open .drawer{transform:none}.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.drawer-head h2{margin:0;font-family:var(--serif);font-size:34px;font-weight:400}.drawer-close{width:40px;height:40px;border:0;background:transparent;font-size:24px}.cart-items{flex:1;overflow:auto}.cart-empty{padding:35px 0;color:var(--muted);font-size:13px}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-line img{width:76px;height:92px;object-fit:cover}.cart-line h3{margin:3px 0 6px;font-size:12px}.cart-line p{margin:0;color:var(--muted);font-size:10px}.cart-actions{display:flex;gap:8px;margin-top:12px}.cart-actions button{min-height:28px;border:1px solid var(--line);background:transparent}.quantity{display:flex;align-items:center;gap:8px}.quantity button{width:24px}.remove{padding:0 8px;color:#785044}.line-total{font-size:11px}.cart-summary{padding-top:18px;border-top:1px solid var(--line)}    .subtotal{display:flex;justify-content:space-between;font-size:13px}.checkout{width:100%;min-height:48px;margin-top:18px;border:0;background:var(--forest);color:white;cursor:pointer}.checkout:disabled{background:#aeb7b1;cursor:not-allowed}
     .paypal-panel{display:grid;gap:10px;margin-top:14px}.paypal-panel[hidden],.paypal-buttons[hidden]{display:none}.payment-totals{display:grid;gap:8px}.payment-row{display:flex;justify-content:space-between;font-size:12px}.payment-row.total{padding-top:10px;border-top:1px solid var(--line);font-size:14px}.paypal-status{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.paypal-buttons{display:grid;gap:8px}
     @media(max-width:620px){.header{height:64px;padding:0 19px}.nav a:not(:first-child){display:none}.wordmark{font-size:28px}.shop{padding:48px 19px 72px}.shop-heading{display:block}.shop-heading h1{font-size:48px}.shop-heading p{margin-top:12px}.grid{gap:27px 11px}.card{padding:7px;border-radius:14px}.image{aspect-ratio:.82;border-radius:9px}.tag{top:8px;left:8px;padding:6px 8px}.category h2{font-size:24px}.info{display:block;padding:10px 3px 0}.price{display:block;margin-top:7px}.add{width:calc(100% - 6px);margin:10px 3px 1px}.toast{right:16px;bottom:16px}}
   </style>
@@ -71,7 +71,7 @@
           <div id="paypal-card-button"></div>
         </div>
       </section>
-      <button class="checkout" type="button" hidden>Continuer vers la commande</button>
+      <button class="checkout" type="button">Payer maintenant</button>
     </div>
   </aside>
   <div class="toast" role="status" aria-live="polite"></div>
@@ -83,6 +83,7 @@
     const drawer=document.querySelector('.drawer');
     const cartItems=document.querySelector('.cart-items');
     const formatPrice=amount=>`${amount.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €`;
+    const checkoutButton=document.querySelector('.checkout');
 
     function loadCart(){
       try{
@@ -161,6 +162,15 @@
     document.querySelector('.backdrop').addEventListener('click',closeCart);
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&document.body.classList.contains('drawer-open'))closeCart();
+    });
+    checkoutButton.addEventListener('click',()=>{
+      if(cart.size===0){
+        document.querySelector('.paypal-status').textContent='Ajoutez une pièce au panier pour commencer le paiement.';
+        return;
+      }
+      document.querySelector('.paypal-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+      const walletButton=document.querySelector('#paypal-wallet-button');
+      if(walletButton)walletButton.focus();
     });
     async function startPayPal(){
       const status=document.querySelector('.paypal-status');
