@@ -146,7 +146,7 @@ function createOrderBody(cart, shippingDetails) {
     items
   };
   if (shippingDetails && typeof shippingDetails === 'object') {
-    const required = ['firstName','lastName','address','postalCode','city','country','phone'];
+    const required = ['email','firstName','lastName','address','postalCode','city','country','phone'];
     if (required.every(key => typeof shippingDetails[key] === 'string' && shippingDetails[key].trim())) {
       purchaseUnit.shipping = {
         name: { full_name: `${shippingDetails.firstName.trim()} ${shippingDetails.lastName.trim()}` },
