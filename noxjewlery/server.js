@@ -108,7 +108,7 @@ function sendJson(response, status, value) {
   response.end(JSON.stringify(value));
 }
 
-function createOrderBody(cart) {
+function createOrderBody(cart, shippingDetails) {
   if (!Array.isArray(cart) || cart.length < 1 || cart.length > 20) {
     throw Object.assign(new Error('Le panier est vide ou invalide.'), { status: 400 });
   }
@@ -132,21 +132,38 @@ function createOrderBody(cart) {
 
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   const total = subtotal + shipping;
+  const purchaseUnit = {
+    reference_id: randomUUID(),
+    description: 'Commande NOX Jewellery',
+    amount: {
+      currency_code: CURRENCY,
+      value: total.toFixed(2),
+      breakdown: {
+        item_total: { currency_code: CURRENCY, value: subtotal.toFixed(2) },
+        shipping: { currency_code: CURRENCY, value: shipping.toFixed(2) }
+      }
+    },
+    items
+  };
+  if (shippingDetails && typeof shippingDetails === 'object') {
+    const required = ['firstName','lastName','address','postalCode','city','country','phone'];
+    if (required.every(key => typeof shippingDetails[key] === 'string' && shippingDetails[key].trim())) {
+      purchaseUnit.shipping = {
+        name: { full_name: `${shippingDetails.firstName.trim()} ${shippingDetails.lastName.trim()}` },
+        address: {
+          address_line_1: shippingDetails.address.trim(),
+          address_line_2: typeof shippingDetails.address2 === 'string' ? shippingDetails.address2.trim() : '',
+          admin_area_1: '',
+          admin_area_2: shippingDetails.city.trim(),
+          postal_code: shippingDetails.postalCode.trim(),
+          country_code: shippingDetails.country.trim()
+        }
+      };
+    }
+  }
   return {
     intent: 'CAPTURE',
-    purchase_units: [{
-      reference_id: randomUUID(),
-      description: 'Commande NOX Jewellery',
-      amount: {
-        currency_code: CURRENCY,
-        value: total.toFixed(2),
-        breakdown: {
-          item_total: { currency_code: CURRENCY, value: subtotal.toFixed(2) },
-          shipping: { currency_code: CURRENCY, value: shipping.toFixed(2) }
-        }
-      },
-      items
-    }],
+    purchase_units: [purchaseUnit],
     application_context: {
       brand_name: 'NOX Jewellery',
       user_action: 'PAY_NOW',
@@ -169,10 +186,10 @@ async function handleApi(request, response, url) {
   if (request.method === 'POST' && url.pathname === '/api/orders') {
     if (!config.configured) return sendJson(response, 503, { error: 'Le paiement PayPal doit encore etre configure.' });
     try {
-      const { cart } = await readJson(request);
+      const { cart, shipping } = await readJson(request);
       const order = await paypalRequest(config, '/v2/checkout/orders', {
         method: 'POST',
-        body: createOrderBody(cart),
+        body: createOrderBody(cart, shipping),
         requestId: randomUUID()
       });
       pendingOrders.set(order.id, {

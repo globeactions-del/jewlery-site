@@ -18,7 +18,8 @@
     .toast{position:fixed;right:24px;bottom:24px;padding:14px 18px;background:var(--forest);color:white;font-size:12px;opacity:0;transform:translateY(10px);transition:.2s}.toast.visible{opacity:1;transform:none}
     body.drawer-open{overflow:hidden}.backdrop{position:fixed;z-index:39;inset:0;background:rgba(13,24,20,.44);opacity:0;pointer-events:none}.drawer-open .backdrop{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;padding:25px;background:var(--paper);transform:translateX(102%);transition:.3s}.drawer-open .drawer{transform:none}.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.drawer-head h2{margin:0;font-family:var(--serif);font-size:34px;font-weight:400}.drawer-close{width:40px;height:40px;border:0;background:transparent;font-size:24px}.cart-items{flex:1;overflow:auto}.cart-empty{padding:35px 0;color:var(--muted);font-size:13px}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-line img{width:76px;height:92px;object-fit:cover}.cart-line h3{margin:3px 0 6px;font-size:12px}.cart-line p{margin:0;color:var(--muted);font-size:10px}.cart-actions{display:flex;gap:8px;margin-top:12px}.cart-actions button{min-height:28px;border:1px solid var(--line);background:transparent}.quantity{display:flex;align-items:center;gap:8px}.quantity button{width:24px}.remove{padding:0 8px;color:#785044}.line-total{font-size:11px}.cart-summary{padding-top:18px;border-top:1px solid var(--line)}    .subtotal{display:flex;justify-content:space-between;font-size:13px}.checkout{width:100%;min-height:48px;margin-top:18px;border:0;background:var(--forest);color:white;cursor:pointer}.checkout:disabled{background:#aeb7b1;cursor:not-allowed}
     .paypal-panel{display:grid;gap:10px;margin-top:14px}.paypal-panel[hidden],.paypal-buttons[hidden]{display:none}.payment-totals{display:grid;gap:8px}.payment-row{display:flex;justify-content:space-between;font-size:12px}.payment-row.total{padding-top:10px;border-top:1px solid var(--line);font-size:14px}.paypal-status{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.paypal-buttons{display:grid;gap:8px}
-    @media(max-width:620px){.header{height:64px;padding:0 19px}.nav a:not(:first-child){display:none}.wordmark{font-size:28px}.shop{padding:48px 19px 72px}.shop-heading{display:block}.shop-heading h1{font-size:48px}.shop-heading p{margin-top:12px}.grid{gap:27px 11px}.card{padding:7px;border-radius:14px}.image{aspect-ratio:.82;border-radius:9px}.tag{top:8px;left:8px;padding:6px 8px}.category h2{font-size:24px}.info{display:block;padding:10px 3px 0}.price{display:block;margin-top:7px}.add{width:calc(100% - 6px);margin:10px 3px 1px}.toast{right:16px;bottom:16px}}
+    .shipping-card{display:grid;gap:12px;padding:16px;border:1px solid var(--line);background:var(--white)}.shipping-card h3{margin:0;font-family:var(--serif);font-size:25px;font-weight:400}.shipping-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shipping-field{display:grid;gap:6px}.shipping-field.full{grid-column:1/-1}.shipping-field label{color:#536057;font-size:10px}.shipping-field input,.shipping-field select{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font-size:12px}.shipping-field input:focus,.shipping-field select:focus{border-color:var(--copper);outline:2px solid rgba(189,128,92,.18);outline-offset:0}.shipping-error{min-height:15px;margin:0;color:#9b4f3d;font-size:10px}
+    @media(max-width:620px){.header{height:64px;padding:0 19px}.nav a:not(:first-child){display:none}.wordmark{font-size:28px}.shop{padding:48px 19px 72px}.shop-heading{display:block}.shop-heading h1{font-size:48px}.shop-heading p{margin-top:12px}.grid{gap:27px 11px}.card{padding:7px;border-radius:14px}.image{aspect-ratio:.82;border-radius:9px}.tag{top:8px;left:8px;padding:6px 8px}.category h2{font-size:24px}.info{display:block;padding:10px 3px 0}.price{display:block;margin-top:7px}.add{width:calc(100% - 6px);margin:10px 3px 1px}.shipping-grid{grid-template-columns:1fr}.shipping-field.full{grid-column:auto}.toast{right:16px;bottom:16px}}
   </style>
 </head>
 <body>
@@ -60,6 +61,20 @@
     <div class="cart-summary">
       <div class="subtotal"><span>Sous-total</span><strong>0 €</strong></div>
       <section class="paypal-panel" aria-label="Paiement PayPal">
+        <form class="shipping-card" id="shipping-form">
+          <h3>Adresse de livraison</h3>
+          <div class="shipping-grid">
+            <div class="shipping-field"><label for="shipping-first-name">Prénom</label><input id="shipping-first-name" name="firstName" autocomplete="given-name" required></div>
+            <div class="shipping-field"><label for="shipping-last-name">Nom</label><input id="shipping-last-name" name="lastName" autocomplete="family-name" required></div>
+            <div class="shipping-field full"><label for="shipping-address">Adresse</label><input id="shipping-address" name="address" autocomplete="street-address" required></div>
+            <div class="shipping-field full"><label for="shipping-address-2">Complément (facultatif)</label><input id="shipping-address-2" name="address2" autocomplete="address-line2"></div>
+            <div class="shipping-field"><label for="shipping-postal-code">Code postal</label><input id="shipping-postal-code" name="postalCode" autocomplete="postal-code" inputmode="numeric" required></div>
+            <div class="shipping-field"><label for="shipping-city">Ville</label><input id="shipping-city" name="city" autocomplete="address-level2" required></div>
+            <div class="shipping-field full"><label for="shipping-country">Pays</label><select id="shipping-country" name="country" autocomplete="country" required><option value="FR" selected>France</option><option value="BE">Belgique</option><option value="CH">Suisse</option><option value="LU">Luxembourg</option></select></div>
+            <div class="shipping-field full"><label for="shipping-phone">Téléphone</label><input id="shipping-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+          <p class="shipping-error" role="alert"></p>
+        </form>
         <div class="payment-totals">
           <div class="payment-row"><span>Sous-total</span><strong data-payment-subtotal>0,00 €</strong></div>
           <div class="payment-row"><span>Livraison</span><strong data-payment-shipping>Offerte</strong></div>
@@ -113,7 +128,7 @@
       cartItems.replaceChildren();
       if(!items.length){
         cartItems.innerHTML='<p class="cart-empty">Votre panier est encore vide.<br>Une pièce vous attend peut-être.</p>';
-        return;
+        throw new Error('Renseignez votre adresse de livraison.');
       }
       items.forEach(item=>{
         const row=document.createElement('div');
@@ -169,6 +184,13 @@
         return;
       }
       document.querySelector('.paypal-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+      const form=document.querySelector('#shipping-form');
+      if(!form.reportValidity()){
+        form.querySelector('.shipping-error').textContent='Veuillez renseigner tous les champs obligatoires.';
+        form.querySelector(':invalid')?.focus();
+        return;
+      }
+      form.querySelector('.shipping-error').textContent='';
       const walletButton=document.querySelector('#paypal-wallet-button');
       if(walletButton)walletButton.focus();
     });
@@ -194,7 +216,15 @@
               style:{layout:'vertical',shape:'rect',height:44,label:source===window.paypal.FUNDING.CARD?'pay':'paypal'},
               createOrder:async()=>{
                 if(cart.size===0)throw new Error('Le panier est vide.');
-                const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart:[...cart.values()].map(item=>({id:item.id,quantity:item.quantity}))})});
+                const form=document.querySelector('#shipping-form');
+                if(!form.reportValidity()){
+                  form.querySelector('.shipping-error').textContent='Veuillez renseigner tous les champs obligatoires.';
+                  form.querySelector(':invalid')?.focus();
+                  return;
+                }
+                form.querySelector('.shipping-error').textContent='';
+                const shipping=Object.fromEntries(new FormData(form).entries());
+                const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart:[...cart.values()].map(item=>({id:item.id,quantity:item.quantity})),shipping})});
                 const result=await response.json();
                 if(!response.ok)throw new Error(result.error||'Impossible de créer la commande.');
                 return result.id;
