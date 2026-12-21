@@ -3,12 +3,12 @@
   "bague-sculpture-or": {"price":24.99,"image":"346c8b3d-654b-465b-a132-4df1bdd1b5e0.jpeg"},
   "boucles-argent": {"price":62,"image":"nox1.jpg"},
   "bague-onde-argent": {"price":24.90,"image":"b97bc3c1-be07-46ee-8d60-9293e0501c96.jpeg"},
-  "duo-solaire": {"price":78,"image":"32712bc3-14f2-4ab6-acce-a4addf4cb611.jpeg"},
+  "duo-solaire": {"price":30,"image":"32712bc3-14f2-4ab6-acce-a4addf4cb611.jpeg"},
   "bague-sculpture-argent": {"price":24.90,"image":"b97bc3c1-be07-46ee-8d60-9293e0501c96.jpeg"},
   "signature-nox": {"price":24.99,"image":"7f7b1648-616f-467e-a384-386af01f3fab.jpeg"},
-  "gouttes-aube": {"price":82,"image":"b18b6978-8036-447f-be42-6cea72b63681.jpeg"},
+  "gouttes-aube": {"price":28,"image":"b18b6978-8036-447f-be42-6cea72b63681.jpeg"},
   "creoles-perle-or": {"price":49.9,"image":"nox-creoles-1.jpeg"},
-  "creoles-aube": {"price":45.99,"image":"nox-creoles-2.jpeg"},
-  "creoles-lumiere": {"price":49.99,"image":"935395859_2181397639141537_3460128175081889592_n.webp"},
-  "creoles-soir": {"price":49.99,"image":"creoles-soir.PNG"}
+  "creoles-aube": {"price":34.90,"image":"nox-creoles-2.jpeg"},
+  "creoles-lumiere": {"price":34.99,"image":"935395859_2181397639141537_3460128175081889592_n.webp"},
+  "creoles-soir": {"price":34.99,"image":"creoles-soir.PNG"}
 }
