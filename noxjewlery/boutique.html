@@ -147,14 +147,18 @@
     const checkoutButton=document.querySelector('.checkout');
     async function syncProductPrices(){
       try{
-        const response=await fetch('/api/products');
+        const response=await fetch('./prices.json',{cache:'no-store'});
         if(!response.ok)return;
-        const data=await response.json();
-        for(const product of data.products||[]){
-          document.querySelectorAll(`[data-id="${product.id}"]`).forEach(card=>{
-            card.dataset.price=String(product.price);
-            const price=card.querySelector('.price');
-            if(price)price.textContent=formatPrice(product.price);
+        const prices=await response.json();
+        for(const [id,config] of Object.entries(prices)){
+          const price=Number(config.price);
+          document.querySelectorAll(`[data-id="${id}"]`).forEach(card=>{
+            card.dataset.price=String(price);
+            card.dataset.image=config.image;
+            const image=card.querySelector('.image img');
+            if(image)image.src=config.image;
+            const label=card.querySelector('.price');
+            if(label)label.textContent=formatPrice(price);
           });
         }
       }catch{}

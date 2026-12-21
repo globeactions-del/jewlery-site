@@ -79,6 +79,24 @@
   <script>
     const cards=[...document.querySelectorAll('#collection .product-card')],grid=document.querySelector('#collection .product-grid'),countLabel=document.querySelector('.product-count'),emptyResults=document.querySelector('.empty-results'),searchField=document.querySelector('.search-field'),sortSelect=document.querySelector('.sort-select'),cart=new Map(),cartDrawer=document.querySelector('.cart-drawer'),toast=document.querySelector('.toast');let activeFilter='all',toastTimer;
     const formatPrice=amount=>`${amount.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €`;
+    async function syncProductPrices(){
+      try{
+        const response=await fetch('./prices.json',{cache:'no-store'});
+        if(!response.ok)return;
+        const prices=await response.json();
+        for(const [id,config] of Object.entries(prices)){
+          const price=Number(config.price);
+          document.querySelectorAll(`[data-id="${id}"]`).forEach(card=>{
+            card.dataset.price=String(price);
+            card.dataset.image=config.image;
+            const image=card.querySelector('.product-image img');
+            if(image)image.src=config.image;
+            const label=card.querySelector('.product-price');
+            if(label)label.textContent=formatPrice(price);
+          });
+        }
+      }catch{}
+    }
     function saveCart(){localStorage.setItem('nox-cart',JSON.stringify([...cart.values()]))}
     function loadCart(){
       try{
@@ -172,7 +190,7 @@
       const saved=JSON.parse(localStorage.getItem('nox-delivery')||'null');
       if(saved){const form=document.querySelector('#shipping-form');Object.entries(saved).forEach(([name,value])=>{const field=form.elements[name];if(field)field.value=value});if(saved.country)setCountry(saved.country);syncCountry();const deliveryTrigger=document.querySelector('.delivery-trigger');if(deliveryTrigger)deliveryTrigger.textContent='Modifier'}
     }catch{}
-    document.querySelector('.checkout-button').addEventListener('click',()=>{if(!cart.size){document.querySelector('.checkout-note').textContent='Ajoutez une pièce pour continuer.';return}paymentPanel.scrollIntoView({behavior:'smooth',block:'nearest'});document.querySelector('#paypal-wallet-button')?.focus()});document.querySelector('.newsletter-form').addEventListener('submit',event=>{event.preventDefault();announce('Merci, votre inscription de démonstration est prise en compte.');event.currentTarget.reset()});document.querySelector('.menu-toggle').addEventListener('click',event=>{const button=event.currentTarget,nav=document.querySelector('.main-nav'),open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu')});document.querySelectorAll('.main-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelector('.main-nav').classList.remove('is-open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}));loadCart();updateProducts();renderCart();
+    document.querySelector('.checkout-button').addEventListener('click',()=>{if(!cart.size){document.querySelector('.checkout-note').textContent='Ajoutez une pièce pour continuer.';return}paymentPanel.scrollIntoView({behavior:'smooth',block:'nearest'});document.querySelector('#paypal-wallet-button')?.focus()});document.querySelector('.newsletter-form').addEventListener('submit',event=>{event.preventDefault();announce('Merci, votre inscription de démonstration est prise en compte.');event.currentTarget.reset()});document.querySelector('.menu-toggle').addEventListener('click',event=>{const button=event.currentTarget,nav=document.querySelector('.main-nav'),open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu')});document.querySelectorAll('.main-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelector('.main-nav').classList.remove('is-open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}));    (async()=>{await syncProductPrices();loadCart();updateProducts();renderCart()})();
   </script>
   <script>
     const summary=document.querySelector('.drawer-summary');
