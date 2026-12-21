@@ -11,7 +11,9 @@ const FREE_SHIPPING_THRESHOLD = 90;
 const MAX_REQUEST_BYTES = 16 * 1024;
 const pendingOrders = new Map();
 const adminSessions = new Set();
-const PRODUCTS_FILE = resolve(ROOT, 'products.json');
+const PRODUCTS_FILE = process.env.PERSISTENT_DIR
+  ? resolve(process.env.PERSISTENT_DIR, 'products.json')
+  : resolve(ROOT, 'products.json');
 const products = new Map([
   ['gouttes-or', { name: 'Gouttes miroir', price: 68 }],
   ['bague-sculpture-or', { name: 'Bague Sculpture', price: 74 }],
@@ -197,6 +199,10 @@ function createOrderBody(cart, shippingDetails) {
 
 async function handleApi(request, response, url) {
   const config = paypalConfig();
+  if (request.method === 'GET' && url.pathname === '/api/health') {
+    return sendJson(response, 200, { status: 'ok' });
+  }
+
   if (request.method === 'GET' && url.pathname === '/api/products') {
     return sendJson(response, 200, {
       products: [...products.entries()].map(([id, product]) => ({ id, ...product }))

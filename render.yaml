@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nox-jewellery-store
+    runtime: node
+    rootDir: noxjewlery
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: PERSISTENT_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PAYPAL_ENV
+        sync: false
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+    disk:
+      name: nox-product-data
+      mountPath: /var/data
+      sizeGB: 1
