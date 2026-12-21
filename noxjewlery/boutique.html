@@ -59,9 +59,9 @@
     <div class="drawer-head"><h2 id="cart-title">Votre panier</h2><button class="drawer-close" type="button" aria-label="Fermer le panier">×</button></div>
     <div class="cart-items"></div>
     <div class="cart-summary">
-      <div class="subtotal"><span>Sous-total</span><strong>0 €</strong></div>
       <section class="paypal-panel" aria-label="Paiement PayPal">
         <div class="payment-totals">
+          <div class="payment-row"><span>Sous-total</span><strong data-payment-subtotal>0,00 €</strong></div>
           <div class="payment-row delivery-row"><div class="delivery-line"><span>Livraison</span><button class="delivery-trigger" type="button">Modifier</button></div><strong data-payment-shipping>Offerte</strong></div>
           <div class="payment-row total"><span>Total à payer</span><strong data-payment-total>0,00 €</strong></div>
         </div>
@@ -223,7 +223,6 @@
       const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
       const shipping=subtotal===0||subtotal>=90?0:4.9;
       count.textContent=String(quantity);
-      document.querySelector('.subtotal strong').textContent=formatPrice(subtotal);
       document.querySelector('[data-payment-subtotal]').textContent=formatPrice(subtotal);
       document.querySelector('[data-payment-shipping]').textContent=shipping===0?'Offerte':formatPrice(shipping);
       document.querySelector('[data-payment-total]').textContent=formatPrice(subtotal+shipping);
