@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +10,8 @@ const SHIPPING_FEE = 4.9;
 const FREE_SHIPPING_THRESHOLD = 90;
 const MAX_REQUEST_BYTES = 16 * 1024;
 const pendingOrders = new Map();
+const adminSessions = new Set();
+const PRODUCTS_FILE = resolve(ROOT, 'products.json');
 const products = new Map([
   ['gouttes-or', { name: 'Gouttes miroir', price: 68 }],
   ['bague-sculpture-or', { name: 'Bague Sculpture', price: 74 }],
@@ -36,6 +38,27 @@ async function loadEnvFile() {
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
+}
+
+async function loadProducts() {
+  try {
+    const saved = JSON.parse(await readFile(PRODUCTS_FILE, 'utf8'));
+    if (!Array.isArray(saved)) return;
+    for (const entry of saved) {
+      if (!entry || typeof entry.id !== 'string' || !products.has(entry.id)) continue;
+      const price = Number(entry.price);
+      if (!Number.isFinite(price) || price < 0) continue;
+      products.set(entry.id, { ...products.get(entry.id), price });
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+function isAdmin(request) {
+  const authorization = request.headers.authorization || '';
+  const match = authorization.match(/^Bearer (.+)$/);
+  return Boolean(match && adminSessions.has(match[1]));
 }
 
 function paypalConfig() {
@@ -174,6 +197,58 @@ function createOrderBody(cart, shippingDetails) {
 
 async function handleApi(request, response, url) {
   const config = paypalConfig();
+  if (request.method === 'GET' && url.pathname === '/api/products') {
+    return sendJson(response, 200, {
+      products: [...products.entries()].map(([id, product]) => ({ id, ...product }))
+    });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/admin/login') {
+    try {
+      const { password } = await readJson(request);
+      const expected = process.env.ADMIN_PASSWORD || '';
+      if (!expected || password !== expected) {
+        return sendJson(response, 401, { error: 'Mot de passe incorrect.' });
+      }
+      const token = randomUUID();
+      adminSessions.add(token);
+      return sendJson(response, 200, { token });
+    } catch (error) {
+      return sendJson(response, error.status || 400, { error: error.message });
+    }
+  }
+
+  if (request.method === 'PUT' && url.pathname === '/api/admin/products') {
+    if (!isAdmin(request)) return sendJson(response, 401, { error: 'Session administrateur invalide.' });
+    try {
+      const body = await readJson(request);
+      if (!body || typeof body !== 'object' || !body.products || !Array.isArray(body.products)) {
+        return sendJson(response, 400, { error: 'Liste de produits invalide.' });
+      }
+      const updated = [];
+      for (const entry of body.products) {
+        if (!entry || typeof entry.id !== 'string' || !products.has(entry.id)) continue;
+        const price = Number(entry.price);
+        if (!Number.isFinite(price) || price < 0 || price > 100000) {
+          return sendJson(response, 400, { error: 'Chaque prix doit etre un nombre positif.' });
+        }
+        const product = products.get(entry.id);
+        products.set(entry.id, { ...product, price });
+        updated.push({ id: entry.id, price });
+      }
+      await writeFile(
+        PRODUCTS_FILE,
+        `${JSON.stringify(updated.map(({ id, price }) => ({ id, price })), null, 2)}\n`,
+        'utf8'
+      );
+      return sendJson(response, 200, {
+        products: [...products.entries()].map(([id, product]) => ({ id, ...product }))
+      });
+    } catch (error) {
+      return sendJson(response, error.status || 500, { error: error.message || 'Impossible d’enregistrer les prix.' });
+    }
+  }
+
   if (request.method === 'GET' && url.pathname === '/api/paypal-config') {
     return sendJson(response, 200, {
       configured: config.configured,
@@ -273,6 +348,7 @@ async function serveStatic(response, pathname) {
 }
 
 await loadEnvFile();
+await loadProducts();
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 4173);
 const server = createServer(async (request, response) => {

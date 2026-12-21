@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration NOX</title>
+  <style>
+    :root{--ink:#1d2925;--paper:#f7f6f2;--line:#d8ddd8;--forest:#254336}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+    main{width:min(760px,calc(100% - 32px));margin:48px auto}
+    h1{margin:0 0 8px;font-family:Georgia,serif;font-size:48px;font-weight:400}
+    p{color:#66736d}
+    .panel{margin-top:24px;padding:24px;border:1px solid var(--line);background:white}
+    .login,.product-row{display:grid;gap:12px}
+    .login{grid-template-columns:minmax(0,1fr) auto}
+    .product-row{grid-template-columns:minmax(0,1fr) 130px}
+    label{display:grid;gap:7px;color:#536057;font-size:12px;font-weight:600}
+    input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+    button{min-height:46px;padding:10px 18px;border:0;background:var(--forest);color:white;cursor:pointer}
+    button:disabled{background:#aeb7b1;cursor:not-allowed}
+    .products{display:grid;gap:12px;margin-top:18px}
+    .status{min-height:20px;margin:14px 0 0}
+    [hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Administration</h1>
+    <p>Modifier les prix affichés dans la boutique et sur la page d’accueil.</p>
+    <section class="panel">
+      <form class="login" id="login-form">
+        <label>Mot de passe administrateur
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+      <form id="prices-form" hidden>
+        <div class="products" id="products"></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <button type="submit">Enregistrer tous les prix</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const loginForm=document.querySelector('#login-form');
+    const pricesForm=document.querySelector('#prices-form');
+    const productsContainer=document.querySelector('#products');
+    const status=document.querySelector('#status');
+    let token=sessionStorage.getItem('nox-admin-token')||'';
+    const formatPrice=amount=>`${amount.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €`;
+
+    async function loadProducts(){
+      const response=await fetch('/api/products');
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'Impossible de charger les produits.');
+      productsContainer.replaceChildren();
+      for(const product of data.products||[]){
+        const row=document.createElement('div');
+        row.className='product-row';
+        row.innerHTML=`<label>${product.name}<input type="number" min="0" max="100000" step="0.01" value="${product.price}" data-product-id="${product.id}" required></label><div><strong>${formatPrice(product.price)}</strong></div>`;
+        const input=row.querySelector('input');
+        const preview=row.querySelector('strong');
+        input.addEventListener('input',()=>preview.textContent=formatPrice(Number(input.value)||0));
+        productsContainer.append(row);
+      }
+    }
+
+    async function openAdmin(){
+      await loadProducts();
+      loginForm.hidden=true;
+      pricesForm.hidden=false;
+    }
+
+    loginForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      status.textContent='';
+      try{
+        const response=await fetch('/api/admin/login',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({password:document.querySelector('#password').value})
+        });
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||'Connexion impossible.');
+        token=data.token;
+        sessionStorage.setItem('nox-admin-token',token);
+        await openAdmin();
+      }catch(error){
+        status.textContent=error.message;
+      }
+    });
+
+    pricesForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      status.textContent='Enregistrement...';
+      const products=[...productsContainer.querySelectorAll('[data-product-id]')].map(input=>({
+        id:input.dataset.productId,
+        price:Number(input.value)
+      }));
+      try{
+        const response=await fetch('/api/admin/products',{
+          method:'PUT',
+          headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'},
+          body:JSON.stringify({products})
+        });
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||'Enregistrement impossible.');
+        await loadProducts();
+        status.textContent='Prix enregistrés pour tous les visiteurs.';
+      }catch(error){
+        status.textContent=error.message;
+      }
+    });
+
+    if(token){
+      openAdmin().catch(error=>status.textContent=error.message);
+    }
+  </script>
+</body>
+</html>

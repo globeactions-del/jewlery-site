@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gouttes-or",
+    "price": 68
+  },
+  {
+    "id": "bague-sculpture-or",
+    "price": 74
+  },
+  {
+    "id": "boucles-argent",
+    "price": 62
+  },
+  {
+    "id": "bague-onde-argent",
+    "price": 72
+  },
+  {
+    "id": "duo-solaire",
+    "price": 78
+  },
+  {
+    "id": "bague-sculpture-argent",
+    "price": 74
+  },
+  {
+    "id": "signature-nox",
+    "price": 68
+  },
+  {
+    "id": "gouttes-aube",
+    "price": 82
+  },
+  {
+    "id": "creoles-perle-or",
+    "price": 49.9
+  },
+  {
+    "id": "creoles-aube",
+    "price": 45.99
+  },
+  {
+    "id": "creoles-lumiere",
+    "price": 49.99
+  },
+  {
+    "id": "creoles-soir",
+    "price": 49.99
+  }
+]
