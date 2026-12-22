@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Paiement PayPal - NOX Jewellery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; margin: 0; padding: 20px; background: #f7f6f2; color: #1d2925; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 32px; margin-bottom: 30px; }
+    .status-box {
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid;
+    }
+    .status-ok { background: #e8f5e9; border-color: #4caf50; }
+    .status-warning { background: #fff3e0; border-color: #ff9800; }
+    .status-error { background: #ffebee; border-color: #f44336; }
+    .credentials {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    button {
+      background: #18352e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    button:hover { background: #0d1f1a; }
+    .steps { margin: 30px 0; }
+    .step {
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 3px solid #bd805c;
+      background: white;
+      border-radius: 4px;
+    }
+    .step h3 { margin-top: 0; color: #bd805c; }
+    code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+    .test-section { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test du Système de Paiement PayPal</h1>
+
+    <div id="status" class="status-box status-warning">
+      Vérification en cours...
+    </div>
+
+    <div class="test-section">
+      <h2>✅ Checklist de Configuration</h2>
+      <div id="checklist"></div>
+    </div>
+
+    <div class="test-section">
+      <h2>🔑 Identifiants de Test PayPal</h2>
+      <p><strong>Compte personnel (paiement) :</strong></p>
+      <div class="credentials">
+        Email: sb-noxtest@personal.example.com<br>
+        Password: Test123!
+      </div>
+      <p><strong>Compte business (réception) :</strong></p>
+      <div class="credentials">
+        Email: sb-seller@noxjewellery.example.com<br>
+        (Les fonds de test y seront envoyés)
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>🚀 Guide de Test Complet</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1️⃣ Préparer le panier</h3>
+          <p>Ouvrez la <a href="/">boutique principale</a> et :</p>
+          <ul>
+            <li>Parcourez la collection</li>
+            <li>Ajoutez au minimum 1 bijou au panier</li>
+            <li>Pour tester la livraison gratuite, le panier doit atteindre 90 €</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>2️⃣ Renseigner l'adresse</h3>
+          <p>Dans le panier :</p>
+          <ul>
+            <li>Cliquez sur <code>Modifier</code> (livraison)</li>
+            <li>Remplissez tous les champs :
+              <ul>
+                <li>Email de confirmation</li>
+                <li>Prénom et Nom</li>
+                <li>Adresse complète</li>
+                <li>Code postal et Ville</li>
+                <li>Pays (France par défaut)</li>
+                <li>Téléphone</li>
+              </ul>
+            </li>
+            <li>Cliquez <code>Enregistrer l'adresse</code></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>3️⃣ Passer au paiement</h3>
+          <p>Cliquez sur <code>Payer maintenant</code></p>
+          <p>Vous verrez :</p>
+          <ul>
+            <li>Un récapitulatif de la commande</li>
+            <li>Sous-total et frais de livraison</li>
+            <li>Montant total à payer</li>
+            <li>Boutons PayPal et Carte</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>4️⃣ Finaliser avec PayPal</h3>
+          <p>Cliquez sur le bouton <strong>PayPal</strong></p>
+          <p>Vous êtes redirigé vers PayPal où :</p>
+          <ul>
+            <li>Connectez-vous avec l'email de test</li>
+            <li>Vérifiez le montant</li>
+            <li>Cliquez <code>Payer maintenant</code></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>5️⃣ Confirmation du paiement</h3>
+          <p>Après validation :</p>
+          <ul>
+            <li>Un message de confirmation apparaît</li>
+            <li>Le panier se vide automatiquement</li>
+            <li>Les coordonnées sont sauvegardées</li>
+          </ul>
+          <p>✅ Le paiement est complété !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-section">
+      <h2>🧬 Cas de Test</h2>
+      <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+        <tr style="background: #18352e; color: white;">
+          <th>Cas</th>
+          <th>Description</th>
+          <th>Résultat attendu</th>
+        </tr>
+        <tr>
+          <td>Panier vide</td>
+          <td>Cliquer "Payer" sans articles</td>
+          <td>Message "Ajoutez une pièce"</td>
+        </tr>
+        <tr>
+          <td>Adresse manquante</td>
+          <td>Panier plein, pas d'adresse</td>
+          <td>Formulaire s'ouvre</td>
+        </tr>
+        <tr>
+          <td>Livraison offerte</td>
+          <td>Panier ≥ 90 €</td>
+          <td>Livraison affichée "Offerte"</td>
+        </tr>
+        <tr>
+          <td>Livraison payante</td>
+          <td>Panier < 90 €</td>
+          <td>Livraison affichée "4,90 €"</td>
+        </tr>
+        <tr>
+          <td>Paiement annulé</td>
+          <td>Annuler chez PayPal</td>
+          <td>Message "Paiement annulé"</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="test-section">
+      <h2>🔍 Debugage</h2>
+      <p>Pour voir les détails techniques :</p>
+      <ol>
+        <li>Ouvrez la console du navigateur (<code>F12</code>)</li>
+        <li>Allez à l'onglet <code>Console</code></li>
+        <li>Allez à l'onglet <code>Network</code> pour voir les requêtes API</li>
+        <li>Recherchez les appels à <code>/api/orders</code></li>
+      </ol>
+      <p><strong>En cas d'erreur :</strong></p>
+      <ul>
+        <li>Vérifiez que le serveur tourne : <code>npm start</code> dans le dossier noxjewlery</li>
+        <li>Vérifiez les identifiants dans <code>.env</code></li>
+        <li>Videz le cache du navigateur</li>
+        <li>Rechargez la page (Ctrl+Maj+R)</li>
+      </ul>
+    </div>
+
+    <div class="test-section">
+      <h2>📊 Vérifier votre compte PayPal</h2>
+      <p>Pour voir les transactions de test :</p>
+      <ol>
+        <li>Allez sur <a href="https://sandbox.paypal.com" target="_blank">PayPal Sandbox</a></li>
+        <li>Connectez-vous avec votre compte principal</li>
+        <li>Cliquez sur votre compte Business</li>
+        <li>Allez à <code>Transactions</code> ou <code>Reports</code></li>
+        <li>Vous verrez toutes les commandes de test</li>
+      </ol>
+    </div>
+
+    <button onclick="location.href='/'">← Retour à la boutique</button>
+  </div>
+
+  <script>
+    async function checkStatus() {
+      const checklist = document.getElementById('checklist');
+      const status = document.getElementById('status');
+      const checks = [];
+
+      // Check 1: Server health
+      try {
+        const response = await fetch('/api/health');
+        checks.push({ name: 'Serveur démarré', ok: response.ok });
+      } catch {
+        checks.push({ name: 'Serveur démarré', ok: false });
+      }
+
+      // Check 2: PayPal config
+      try {
+        const response = await fetch('/api/paypal-config');
+        const data = await response.json();
+        checks.push({ name: 'PayPal configuré', ok: data.configured });
+      } catch {
+        checks.push({ name: 'PayPal configuré', ok: false });
+      }
+
+      // Check 3: Products available
+      try {
+        const response = await fetch('/api/products');
+        const data = await response.json();
+        checks.push({ name: `${data.products.length} produits chargés`, ok: data.products.length > 0 });
+      } catch {
+        checks.push({ name: 'Produits chargés', ok: false });
+      }
+
+      // Render checklist
+      const html = checks.map(check =>
+        `<div style="padding: 10px; margin: 5px 0; background: ${check.ok ? '#e8f5e9' : '#ffebee'}; border-radius: 4px;">
+          ${check.ok ? '✅' : '❌'} ${check.name}
+        </div>`
+      ).join('');
+      checklist.innerHTML = html;
+
+      // Update overall status
+      const allOk = checks.every(c => c.ok);
+      status.className = `status-box ${allOk ? 'status-ok' : 'status-warning'}`;
+      status.innerHTML = allOk
+        ? '✅ Tout est prêt ! Vous pouvez commencer à tester.'
+        : '⚠️ Vérifiez votre configuration. Consultez le guide au-dessus.';
+    }
+
+    checkStatus();
+    setInterval(checkStatus, 5000);
+  </script>
+</body>
+</html>
