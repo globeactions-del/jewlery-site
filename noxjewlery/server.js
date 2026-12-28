@@ -17,7 +17,7 @@ const PRODUCTS_FILE = process.env.PERSISTENT_DIR
 const products = new Map([
   ['gouttes-or', { name: 'Gouttes miroir', price: 68 }],
   ['bague-sculpture-or', { name: 'Bague Sculpture', price: 74 }],
-  ['boucles-argent', { name: 'Gouttes argent', price: 62 }],
+  ['boucles-argent', { name: 'Gouttes argent', price: 34.90 }],
   ['bague-onde-argent', { name: 'Bague Onde', price: 72 }],
   ['duo-solaire', { name: 'Duo Solaire', price: 78 }],
   ['bague-sculpture-argent', { name: 'Bague Sculpture argent', price: 74 }],
