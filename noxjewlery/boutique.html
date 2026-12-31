@@ -364,10 +364,8 @@
                 if(!response.ok||result.status!=='COMPLETED')throw new Error(result.error||'Le paiement n’a pas été confirmé.');
                 cart.clear();
                 renderCart();
-                status.textContent='Paiement confirmé par PayPal. Merci pour votre commande.';
-                toast.textContent='Paiement confirmé par PayPal.';
-                toast.classList.add('visible');
-                setTimeout(()=>toast.classList.remove('visible'),2400);
+                status.textContent='Paiement confirmé par PayPal. Redirection...';
+                window.location.href=`merci.html?commande=${encodeURIComponent(result.captureId||data.orderID)}`;
               },
               onCancel:()=>{status.textContent='Paiement annulé. Votre panier est conservé.'},
               onError:()=>{status.textContent='Le paiement n’a pas abouti. Réessayez.'}
